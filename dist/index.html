@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Validate Indian company CINs and LLPINs in bulk. Decode listing status, state, incorporation year and company type. Processed locally in your browser.">
+  <title>CIN &amp; LLPIN Checker · CINLens</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234e46e5'/%3E%3Cpath d='M7 16l6 6 12-13' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.2A9 9 0 1 1 10.8 3 7.4 7.4 0 0 0 21 13.2Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="sample" viewBox="0 0 24 24"><path d="M8 3h8M10 3v6l-6 9a2 2 0 0 0 1.8 3h12.4a2 2 0 0 0 1.8-3l-6-9V3M7 14h10"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="clipboard-icon" viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6m-6 4h4"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3M3 16v3q0 2 2 2h3m8 0h3q2 0 2-2v-3M7.8 12l3 3 5.5-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="bad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <header><div class="wrap bar">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="1" y="1" width="34" height="34" rx="10" fill="#5046e6"/>
+        <path d="M10 11a2 2 0 0 1 2-2h11v4H14v10h9v4H12a2 2 0 0 1-2-2Z" fill="white"/>
+        <path d="m18 18 3.5 3.5 6-7" stroke="#b4f7ed" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <span>CIN<span>Lens</span></span>
+    </div>
+    <div class="actions">
+      <button id="guideBtn"><svg><use href="#book"/></svg>Format guide</button>
+      <span class="divider"></span>
+      <button id="theme" class="icon" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>CIN &amp; LLPIN Checker</h1><p>Validate and decode Indian company and LLP identifiers in bulk.</p></div>
+      <svg class="city" viewBox="0 0 310 136" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="shield" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#8178ff"/><stop offset="1" stop-color="#4335d4"/></linearGradient>
+          <linearGradient id="wall" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fafbff"/><stop offset="1" stop-color="#d8deff"/></linearGradient>
+          <pattern id="windows" width="13" height="15" patternUnits="userSpaceOnUse"><rect width="6" height="9" rx="1.3" fill="#a3a9f8"/></pattern>
+          <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.1" fill="#b7befb"/></pattern>
+        </defs>
+        <ellipse cx="160" cy="118" rx="123" ry="7" fill="#7e87ee" opacity=".12"/>
+        <path d="M10 115h285M225 44h22m-16-6h27M45 75h28" stroke="#bcc4fb" stroke-linecap="round" stroke-width="1.5"/>
+        <rect x="33" y="33" width="52" height="27" fill="url(#dots)"/>
+        <rect x="224" y="55" width="50" height="42" fill="url(#dots)"/>
+        <path d="M53 115V87h16V63h18V48h35v67m70-37V57h28v11h21v47" fill="#e1e4ff" stroke="#c4c9fb" stroke-width="1.5"/>
+        <path d="M76 69h25v45H76zm132 6h26v36h-26z" fill="url(#windows)" opacity=".58"/>
+        <g stroke="#8288ec" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M100 114V42l59-24 22 12v85Z" fill="#bbc2ff"/>
+          <path d="M100 114V42l59-24v96Z" fill="url(#wall)"/>
+          <path d="M108 51l43-17v73h-43z" fill="url(#windows)" stroke="none"/>
+          <path d="M138 114V61l47-16 21 12v57Z" fill="#b6befa"/>
+          <path d="M138 114V61l47-16v69Z" fill="url(#wall)"/>
+          <path d="m146 69 30-10m-30 22 30-9m-30 21 30-7" stroke-width="4" stroke-linecap="round" stroke="#9ba3f4"/>
+          <path d="M84 115V82l31-9 13 7v35Z" fill="#c4cafb"/>
+          <path d="M84 115V82l31-9v42Z" fill="#f1f3ff"/>
+          <path d="M92 90v17m7-19v19m7-21v21" stroke="#acb3fa" stroke-width="3"/>
+          <path d="M67 115h184" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <path d="M211 60c11 8 21 10 31 11v17q0 24-31 39-31-15-31-39V71c13-1 22-5 31-11Z" fill="url(#shield)" stroke="#f7f8ff" stroke-width="3"/>
+        <path d="m198 91 9 9 17-19" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M82 20v14m-7-7h14m179 61v12m-6-6h12m-72-81v9m-4.5-4.5h9" stroke="#989cf1" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <section class="card input-card" aria-labelledby="inputTitle">
+      <div class="row input-head">
+        <div class="caption"><h2 id="inputTitle"><label for="input">Identifiers</label></h2><span id="hint">One per line</span></div>
+        <div class="actions">
+          <button id="example" class="accent"><svg><use href="#sample"/></svg>Try sample</button>
+          <span class="divider"></span>
+          <button id="upload"><svg><use href="#up"/></svg>Upload TXT</button>
+          <input type="file" id="file" accept=".txt,text/plain" hidden>
+        </div>
+      </div>
+      <div class="editor">
+        <div class="rail" aria-hidden="true"><div id="numbers">1&#10;2&#10;3&#10;4&#10;5</div></div>
+        <textarea rows="5" id="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" wrap="off" aria-describedby="hint error" placeholder="L17110MH1973PLC019786&#10;U72900KA2020PTC123456&#10;AAA-1234"></textarea>
+        <button id="paste" class="outline"><svg><use href="#clipboard-icon"/></svg>Paste</button>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <div class="row input-foot">
+        <div class="meta" id="local"><svg><use href="#lock"/></svg>Processed locally in your browser</div>
+        <div class="meta" id="tally" hidden><span id="count"></span><button id="clear"><svg><use href="#close"/></svg>Clear</button></div>
+        <button class="primary" id="check"><svg><use href="#scan"/></svg>Check identifiers</button>
+      </div>
+      <noscript>Enable JavaScript to run these checks in your browser.</noscript>
+    </section>
+
+    <section id="reference" class="card" aria-labelledby="refTitle">
+      <div class="row">
+        <h2 id="refTitle">Identifier breakdown</h2>
+        <div class="switch" role="group" aria-label="Example format">
+          <button aria-pressed="true" id="cin">CIN</button><button aria-pressed="false" id="llp">LLPIN</button>
+        </div>
+      </div>
+      <div id="segments" class="segments">
+        <div><b>L</b>Listing status</div><div><b>17110</b>Industry code</div>
+        <div><b>MH</b>State</div><div><b>1973</b>Year</div>
+        <div><b>PLC</b>Company type</div><div><b>019786</b>Registration no.</div>
+      </div>
+      <p id="serial" hidden>An LLPIN such as <strong>AAA-1234</strong> has three letters, a hyphen and four digits. It does not encode a state, year or listing status.</p>
+    </section>
+
+    <section id="results" class="card" hidden aria-labelledby="resultsTitle">
+      <div class="row">
+        <h2 id="resultsTitle" tabindex="-1">Results</h2>
+        <button id="export" class="outline"><svg><use href="#down"/></svg>Export CSV</button>
+      </div>
+      <div id="filters" role="group" aria-label="Filter results"></div>
+      <div id="rows"></div>
+      <div id="pages" class="row" hidden>
+        <span id="range"></span><div class="actions"><button class="outline" id="prev">Previous</button><button class="outline" id="next">Next</button></div>
+      </div>
+    </section>
+    <div class="note"><svg><use href="#info"/></svg><span>Checks format only. Confirm registration and current status with the <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">MCA</a>.</span></div>
+    <div class="sr" role="status" id="status"></div>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="row"><h2 id="guideTitle">Format guide</h2><button class="icon" aria-label="Close guide" id="closeGuide" autofocus><svg><use href="#close"/></svg></button></div>
+    <div class="guidebody">
+      <h3>Company · CIN</h3>
+      <code>L 17110 MH 1973 PLC 019786</code>
+      <p>Read the 21 characters from left to right. Spaces here separate the fields. Remove them before checking.</p>
+      <dl>
+        <dt>1</dt><dd>L for listed or U for unlisted</dd>
+        <dt>2–6</dt><dd>Five-digit industry code</dd>
+        <dt>7–8</dt><dd>Two-letter state or union territory code</dd>
+        <dt>9–12</dt><dd>Incorporation year, 1850 to <span id="year"></span></dd>
+        <dt>13–15</dt><dd>Three-letter company type</dd>
+        <dt>16–21</dt><dd>Six-digit registration number</dd>
+      </dl>
+      <details><summary>Company type codes</summary><dl id="types"></dl></details>
+      <details><summary>Recognized state codes</summary><dl id="states"></dl></details>
+      <h3>Limited liability partnership · LLPIN</h3>
+      <code>AAA-1234</code>
+      <p>Use three English letters, a standard hyphen and four digits. The number alone cannot tell you where or when the LLP was registered. Company listing and type fields do not apply.</p>
+      <h3>Checking a list</h3>
+      <p>Paste one identifier per line or upload a UTF-8 text file up to 2 MB. Blank lines are skipped. Lowercase letters and surrounding spaces are accepted. Repeats point to their first line.</p>
+      <p>Check up to 50,000 entries or 2 million characters at once. Press Ctrl or ⌘ with Enter to check. Export downloads every row in the selected filter.</p>
+      <p>The checker reads the codes as supplied. It cannot confirm that an identifier was issued or that a business is active.</p>
+    </div>
+  </dialog>
+</body>
+</html>
